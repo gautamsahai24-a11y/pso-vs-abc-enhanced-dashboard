@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>SwarmLab — PSO vs ABC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">S</span><span>SWARM<span class="brand-light">LAB</span><small>OPTIMIZATION STUDIO</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+      <a class="nav-link" href="#pso"><span>◉</span> PSO Simulation</a>
+      <a class="nav-link" href="#abc"><span>✳</span> ABC Simulation</a>
+      <a class="nav-link" href="#comparison"><span>▥</span> Performance</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="status-dot"></div><span>LOCAL SIMULATION</span>
+      <p>No server · No API key<br>Runs in your browser</p>
+      <div class="sidebar-version">SWARMLAB <span>v1.0.0</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">NATURE-INSPIRED COMPUTING / AAT PROJECT</div><h1>SwarmLab <span>— PSO vs ABC</span></h1></div>
+      <div class="top-actions"><span class="live-pill"><i></i> LIVE ENGINE</span><button class="icon-btn" id="themeHint" title="Browser-based simulation">⌘</button></div>
+    </header>
+
+    <section id="overview" class="section">
+      <div class="hero-row">
+        <div><div class="eyebrow">OPTIMIZATION ARENA</div><h2>Two swarms. One objective.</h2><p class="muted">Watch two nature-inspired algorithms search the same landscape and compare their results fairly.</p></div>
+        <div class="problem-control"><label for="objective">OBJECTIVE FUNCTION</label><select id="objective"><option value="sphere">Sphere · smooth bowl</option><option value="rosenbrock">Rosenbrock · narrow valley</option><option value="rastrigin">Rastrigin · many local minima</option><option value="ackley">Ackley · nearly flat basin</option><option value="griewank">Griewank · product structure</option><option value="schwefel">Schwefel · deceptive minimum</option></select>
+          <div class="experiment-inputs"><label>Dimensions <input id="dimensions" type="number" min="2" max="10" value="2"></label><label>Independent runs <input id="runCount" type="number" min="1" max="50" value="30"></label></div>
+          <span id="boundsLabel">Search space: −5.12 to +5.12</span></div>
+      </div>
+      <div class="control-strip">
+        <div class="control-intro"><span class="control-icon">▶</span><div><b>Simulation controls</b><small>Run, step or reset both optimizers</small></div></div>
+        <div class="control-buttons">
+          <button class="btn btn-primary" id="runBoth">▶ Run Both</button>
+          <button class="btn" id="stepBoth">Step Both</button>
+          <button class="btn" id="pause">Ⅱ Pause</button>
+          <button class="btn" id="resume">▶ Resume</button>
+          <button class="btn btn-quiet" id="reset">↺ Reset</button>
+        </div>
+      </div>
+      <div class="overview-grid">
+        <article class="sim-card pso-card">
+          <div class="card-heading"><div><span class="algorithm-tag cyan">ALGORITHM 01</span><h3>Particle Swarm Optimization</h3><p>Particles learn from their own and the swarm's best positions.</p></div><span class="symbol cyan-text">✣</span></div>
+          <canvas id="overviewPso" class="mini-canvas" width="680" height="270" aria-label="PSO particle overview"></canvas>
+          <div class="legend"><span><i class="dot cyan-bg"></i>Particles</span><span><i class="dot purple-bg"></i>Personal best</span><span><i class="dot green-bg"></i>Global best</span></div>
+          <div class="metric-row"><div><small>ITERATION</small><b id="ovPsoIter">0</b></div><div><small>BEST FITNESS</small><b id="ovPsoFit">—</b></div><div><small>BEST POSITION</small><b id="ovPsoPos">—</b></div></div>
+          <a href="#pso" class="text-link">Explore PSO simulation ↗</a>
+        </article>
+        <article class="sim-card abc-card">
+          <div class="card-heading"><div><span class="algorithm-tag orange">ALGORITHM 02</span><h3>Artificial Bee Colony</h3><p>Bees discover, share and improve promising food sources.</p></div><span class="symbol orange-text">✳</span></div>
+          <canvas id="overviewAbc" class="mini-canvas" width="680" height="270" aria-label="ABC bee overview"></canvas>
+          <div class="legend"><span><i class="dot orange-bg"></i>Bees</span><span><i class="dot purple-bg"></i>Food sources</span><span><i class="dot green-bg"></i>Best source</span></div>
+          <div class="metric-row"><div><small>ITERATION</small><b id="ovAbcIter">0</b></div><div><small>BEST FITNESS</small><b id="ovAbcFit">—</b></div><div><small>BEST POSITION</small><b id="ovAbcPos">—</b></div></div>
+          <a href="#abc" class="text-link">Explore ABC simulation ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="pso" class="section detail-section">
+      <div class="section-heading"><div><div class="eyebrow cyan-text">ALGORITHM 01 / PARTICLE SWARM OPTIMIZATION</div><h2>PSO simulation</h2><p class="muted">Each particle adjusts its velocity using inertia, personal experience and social learning.</p></div><span class="section-number">01</span></div>
+      <div class="detail-grid">
+        <article class="visual-card"><div class="visual-top"><div><b>Search-space visualization</b><small>Live particle positions · 2D projection</small></div><span class="mini-status" id="psoStatus">READY</span></div><canvas id="psoCanvas" width="900" height="430"></canvas><div class="legend"><span><i class="dot cyan-bg"></i>Particle</span><span><i class="dot purple-bg"></i>Personal best</span><span><i class="dot green-bg"></i>Global best</span><span>↗ Trail = movement history</span></div></article>
+        <aside class="parameter-card"><div class="parameter-title"><b>PSO parameters</b><small>Changes apply on reset / next run</small></div>
+          <div class="slider-control"><label>Particles <output id="psoParticlesVal">28</output></label><input id="psoParticles" type="range" min="8" max="60" value="28" step="1"></div>
+          <div class="slider-control"><label>Maximum iterations <output id="psoIterationsVal">120</output></label><input id="psoIterations" type="range" min="20" max="300" value="120" step="10"></div>
+          <div class="slider-control"><label>Inertia weight (w) <output id="psoWVal">0.70</output></label><input id="psoW" type="range" min="0.1" max="1.2" value="0.7" step="0.05"></div>
+          <div class="slider-control"><label>Cognitive coefficient (c₁) <output id="psoC1Val">1.50</output></label><input id="psoC1" type="range" min="0" max="3" value="1.5" step="0.1"></div>
+          <div class="slider-control"><label>Social coefficient (c₂) <output id="psoC2Val">1.50</output></label><input id="psoC2" type="range" min="0" max="3" value="1.5" step="0.1"></div>
+          <div class="slider-control"><label>Maximum velocity <output id="psoVmaxVal">0.60</output></label><input id="psoVmax" type="range" min="0.1" max="2" value="0.6" step="0.05"></div>
+          <div class="parameter-note">Tip: Higher social influence makes particles follow the current global best more strongly.</div>
+          <button class="btn btn-primary full-btn" id="runPso">▶ Run PSO</button><button class="btn full-btn" id="stepPso">Step PSO</button>
+        </aside>
+      </div>
+      <div class="stats-grid"><div class="stat-card"><small>CURRENT ITERATION</small><b id="psoIter">0 / 120</b></div><div class="stat-card"><small>BEST FITNESS</small><b id="psoFit">—</b></div><div class="stat-card"><small>GLOBAL BEST (x, y)</small><b id="psoPos">—</b></div><div class="stat-card"><small>PROGRESS</small><b id="psoProgress">0%</b><div class="progress-track"><i id="psoProgressBar"></i></div></div></div>
+      <div class="explain-strip"><b>How PSO moves</b><span>Inertia keeps momentum.</span><span>Personal best remembers each particle's best.</span><span>Global best shares the swarm's best discovery.</span></div>
+    </section>
+
+    <section id="abc" class="section detail-section">
+      <div class="section-heading"><div><div class="eyebrow orange-text">ALGORITHM 02 / ARTIFICIAL BEE COLONY</div><h2>ABC simulation</h2><p class="muted">Employed, onlooker and scout bees cooperate to find better food sources.</p></div><span class="section-number">02</span></div>
+      <div class="detail-grid">
+        <article class="visual-card"><div class="visual-top"><div><b>Colony search visualization</b><small>Food-source quality and bee activity · 2D projection</small></div><span class="mini-status" id="abcStatus">READY</span></div><canvas id="abcCanvas" width="900" height="430"></canvas><div class="legend"><span><i class="dot orange-bg"></i>Bees</span><span><i class="dot purple-bg"></i>Food sources</span><span><i class="dot green-bg"></i>Best source</span><span>Dashed line = bee assignment</span></div></article>
+        <aside class="parameter-card"><div class="parameter-title"><b>ABC parameters</b><small>Changes apply on reset / next run</small></div>
+          <div class="slider-control"><label>Food sources <output id="abcSourcesVal">16</output></label><input id="abcSources" type="range" min="5" max="35" value="16" step="1"></div>
+          <div class="slider-control"><label>Maximum iterations <output id="abcIterationsVal">120</output></label><input id="abcIterations" type="range" min="20" max="300" value="120" step="10"></div>
+          <div class="slider-control"><label>Abandonment limit <output id="abcLimitVal">12</output></label><input id="abcLimit" type="range" min="3" max="40" value="12" step="1"></div>
+          <div class="slider-control"><label>Search radius <output id="abcRadiusVal">1.00</output></label><input id="abcRadius" type="range" min="0.1" max="2.5" value="1" step="0.1"></div>
+          <div class="slider-control"><label>Onlooker influence <output id="abcInfluenceVal">1.00</output></label><input id="abcInfluence" type="range" min="0.2" max="2" value="1" step="0.1"></div>
+          <div class="parameter-note">Tip: A smaller abandonment limit replaces stagnant sources sooner with random scouts.</div>
+          <button class="btn btn-orange full-btn" id="runAbc">▶ Run ABC</button><button class="btn full-btn" id="stepAbc">Step ABC</button>
+        </aside>
+      </div>
+      <div class="stats-grid"><div class="stat-card"><small>CURRENT ITERATION</small><b id="abcIter">0 / 120</b></div><div class="stat-card"><small>BEST FITNESS</small><b id="abcFit">—</b></div><div class="stat-card"><small>BEST FOOD SOURCE (x, y)</small><b id="abcPos">—</b></div><div class="stat-card"><small>PROGRESS</small><b id="abcProgress">0%</b><div class="progress-track orange-progress"><i id="abcProgressBar"></i></div></div></div>
+      <div class="bee-types"><div><b class="orange-text">01 · Employed bees</b><p>Explore a nearby candidate around each food source and keep improvements.</p></div><div><b class="purple-text">02 · Onlooker bees</b><p>Choose sources probabilistically; better fitness attracts more onlookers.</p></div><div><b class="green-text">03 · Scout bees</b><p>Replace a source after too many failed attempts with a random new location.</p></div></div>
+    </section>
+
+    <section id="comparison" class="section detail-section">
+      <div class="section-heading"><div><div class="eyebrow">RESULTS / PERFORMANCE ANALYSIS</div><h2>Performance comparison</h2><p class="muted">Metrics are calculated from the current runs. Run both algorithms to populate the charts.</p></div><button class="btn" id="runAgain">↻ Run again</button></div>
+      <div class="winner-banner"><div><span class="winner-kicker">CURRENT RUN INSIGHT</span><h3 id="winnerTitle">Waiting for simulation results</h3><p id="winnerText">Run PSO and ABC on the same objective function to identify the current run's results.</p></div><div class="winner-icon">✦</div></div>
+      <div class="comparison-metrics"><div class="compare-metric"><small>LOWER BEST FITNESS</small><b id="winnerFitness">—</b><span id="fitnessDetail">Awaiting results</span></div><div class="compare-metric"><small>FEWER ITERATIONS</small><b id="winnerSpeed">—</b><span id="speedDetail">Awaiting results</span></div><div class="compare-metric"><small>LESS EXECUTION TIME</small><b id="winnerTime">—</b><span id="timeDetail">Awaiting results</span></div></div>
+      <div class="benchmark-results">
+        <article class="chart-card wide-chart"><div class="chart-title"><div><b>Convergence across all benchmark functions</b><small>Median best-so-far fitness against objective evaluations · shaded interquartile range</small></div><span class="chart-unit">LOWER IS BETTER</span></div><div class="benchmark-chart-grid" id="benchmarkConvergenceGrid"></div></article>
+        <article class="chart-card wide-chart"><div class="chart-title"><div><b>Final fitness distributions across all functions</b><small>Paired independent runs · box plots use log₁₀(fitness + 10⁻¹²)</small></div></div><div class="benchmark-chart-grid" id="benchmarkDistributionGrid"></div></article>
+      </div>
+      <div class="chart-grid"><article class="chart-card wide-chart"><div class="chart-title"><div><b>Convergence comparison · selected function</b><small>Best-so-far fitness over iterations</small></div><span class="chart-unit">FITNESS ↓</span></div><canvas id="convergenceChart" height="250"></canvas></article><article class="chart-card"><div class="chart-title"><div><b>Execution time</b><small>Measured in this browser</small></div></div><canvas id="timeChart" height="250"></canvas></article><article class="chart-card"><div class="chart-title"><div><b>Final best fitness</b><small>Lower is better</small></div></div><canvas id="fitnessChart" height="250"></canvas></article><article class="chart-card"><div class="chart-title"><div><b>Population diversity</b><small>Mean distance from swarm / colony centroid</small></div></div><canvas id="diversityChart" height="250"></canvas></article><article class="chart-card"><div class="chart-title"><div><b>Fitness distribution · selected function</b><small>Independent final-run fitness</small></div></div><canvas id="boxChart" height="250"></canvas></article><article class="chart-card wide-chart"><div class="chart-title"><div><b>Paired independent runs</b><small id="multiSubtitle">Mean best fitness across paired seeded runs</small></div><button class="btn btn-small" id="multiRun">Run all benchmark comparisons</button></div><div class="trial-results" id="trialResults">Run the paired experiment to compare PSO and ABC on all six functions.</div><canvas id="multiChart" height="180"></canvas></article></div>
+      <div class="export-row"><button class="btn" id="exportCsv">Export CSV</button><button class="btn" id="exportReport">Print / Save PDF Report</button></div>
+      <div class="compare-table-wrap"><table class="compare-table" id="metricTable"><thead><tr><th>Metric</th><th>PSO</th><th>ABC</th><th>Winner / interpretation</th></tr></thead><tbody id="metricRows"><tr><td colspan="4">Run all benchmark comparisons to populate metrics for every function.</td></tr></tbody></table></div>
+      <div class="caution-note">A single stochastic run does not prove that one algorithm is universally superior. Results depend on the objective function, parameters and random initialization. Execution time is a browser-side measurement and can vary between runs.</div>
+    </section>
+
+    <section class="section learning-section">
+      <div class="section-heading"><div><div class="eyebrow">LEARN / CONCEPTS</div><h2>Understand the algorithms</h2><p class="muted">A quick explanation you can use while presenting the project.</p></div></div>
+      <div class="learning-grid"><article class="learn-card"><span class="algorithm-tag cyan">PSO</span><h3>Particle Swarm Optimization</h3><p>PSO is inspired by the collective movement of birds or fish. Each particle represents a possible solution. It moves through the search space using its own best position and the best position found by the whole swarm.</p><div class="equation">vᵢ(t+1) = wvᵢ(t) + c₁r₁(pbestᵢ − xᵢ) + c₂r₂(gbest − xᵢ)<br>xᵢ(t+1) = xᵢ(t) + vᵢ(t+1)</div><ul><li><b>Inertia (w):</b> retains part of the previous velocity.</li><li><b>Personal best:</b> best position found by one particle.</li><li><b>Global best:</b> best position found by the entire swarm.</li><li><b>c₁ / c₂:</b> control personal and social learning.</li></ul></article><article class="learn-card"><span class="algorithm-tag orange">ABC</span><h3>Artificial Bee Colony</h3><p>ABC is inspired by honey bees searching for nectar. A food source represents a candidate solution. Bees explore nearby solutions, share information and replace unproductive sources.</p><div class="equation">vᵢⱼ = xᵢⱼ + φᵢⱼ(xᵢⱼ − xₖⱼ)</div><ul><li><b>Employed bees:</b> search near their assigned source.</li><li><b>Onlooker bees:</b> select sources using fitness-based probability.</li><li><b>Scout bees:</b> discover random sources after abandonment.</li><li><b>Limit:</b> maximum unsuccessful trials before abandonment.</li></ul></article></div>
+      <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>Aspect</th><th>PSO</th><th>ABC</th></tr></thead><tbody><tr><td>Search agents</td><td>Particles</td><td>Employed, onlooker and scout bees</td></tr><tr><td>Learning</td><td>Personal and global best</td><td>Neighbourhood search and probability selection</td></tr><tr><td>Exploration</td><td>Velocity and random coefficients</td><td>New candidate solutions and scout bees</td></tr><tr><td>Information sharing</td><td>Global best guides the swarm</td><td>Onlookers prefer better food sources</td></tr><tr><td>Main parameters</td><td>w, c₁, c₂, velocity limit</td><td>Limit, search radius, onlooker influence</td></tr></tbody></table></div>
+    </section>
+    <footer><span>SWARMLAB · NATURE-INSPIRED COMPUTING</span><span>Built with HTML · CSS · JavaScript · Canvas</span></footer>
+  </main>
+</div>
+<script src="js/objectives.js"></script><script src="js/pso.js"></script><script src="js/abc.js"></script><script src="js/visualization.js"></script><script src="js/comparison.js"></script><script src="js/app.js"></script>
+</body></html>
